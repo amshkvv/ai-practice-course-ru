@@ -135,6 +135,7 @@ function renderLesson(lesson) {
   return `<header class="lesson-header">
       <p class="eyebrow">Урок ${index + 1} из ${lessons.length} · ${lesson.time}</p>
       <h1>${lesson.title}</h1><p class="lead">${lesson.intro}</p>
+      <p class="field-help"><a href="#${lesson.id}/services">Где попробовать</a></p>
     </header>
     <div class="lesson-layout">
       <nav class="section-nav" aria-label="Разделы урока"><strong>В этом уроке</strong>${chapters.map(([key, label]) =>
@@ -144,6 +145,7 @@ function renderLesson(lesson) {
         const additions = {
           why: () => renderLessonExample(lesson),
           how: () => renderFlow(lesson) + renderLessonDepth(lesson),
+          can: () => renderLessonServices(lesson),
           lab: () => renderLessonExercise(lesson)
         };
         return `<section class="lesson-section" id="section-${key}" aria-labelledby="heading-${key}">
@@ -212,7 +214,7 @@ function renderRoute() {
       bindQuiz(lesson);
     }
   }
-  if (lesson && chapters.some(([key]) => key === section)) {
+  if (lesson && (section === 'services' || chapters.some(([key]) => key === section))) {
     const heading = document.querySelector(`#heading-${section}`);
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();

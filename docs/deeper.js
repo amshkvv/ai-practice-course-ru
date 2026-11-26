@@ -178,3 +178,137 @@ function renderLessonExercise(lesson) {
   return `<details class="tutorial deeper-exercise"><summary>Ещё один опыт на 5–10 минут</summary>
     <p>${extra.task}</p><details><summary>Сверь результат</summary><p>${extra.answer}</p></details></details>`;
 }
+
+const lessonServices = {
+  models: [
+    {
+      name: 'Hugging Face Models',
+      url: 'https://huggingface.co/models',
+      access: 'Найти модель · каталог открыт',
+      firstStep: 'Выбери Text Generation и открой карточку одной модели. Найди, какие языки она поддерживает, кто её выпустил и какая у неё лицензия. Если есть виджет запуска, задай короткий вопрос на русском.'
+    },
+    {
+      name: 'Hugging Face Spaces',
+      url: 'https://huggingface.co/spaces',
+      access: 'Попробовать в браузере · условия зависят от демо',
+      firstStep: 'Найди запущенное демо в категории Text Generation или Chatbots. Дай двум демо один запрос: «Объясни простыми словами: выдача заказов осуществляется после подтверждения оплаты». Сравни ответы, если в обоих демо указан источник модели.'
+    },
+    {
+      name: 'Ollama',
+      url: 'https://ollama.com/search',
+      access: 'Запустить на своём компьютере · требуется установка',
+      firstStep: 'В каталоге выбери Local и ограничь размер загрузки. Открой страницу модели, установи Ollama и следуй команде запуска для выбранной версии.'
+    }
+  ],
+  assistants: [
+    {
+      name: 'Dify Cloud',
+      url: 'https://cloud.dify.ai/',
+      access: 'Собрать чат-бота без кода · нужен аккаунт',
+      firstStep: 'Создай Chatflow в Studio. Дай боту роль помощника магазина и добавь короткую учебную памятку о выдаче. В предпросмотре спроси о правиле из памятки и о факте, которого там нет.'
+    },
+    {
+      name: 'Google AI Studio',
+      url: 'https://aistudio.google.com/',
+      access: 'Протестировать диалог в браузере · нужен аккаунт Google',
+      firstStep: 'В Playground открой System instructions и попроси Gemini отвечать только по учебной карточке заказа. Задай два вопроса подряд и проверь, как модель использует предыдущий ход.'
+    },
+    {
+      name: 'OpenAI Playground',
+      url: 'https://platform.openai.com/playground',
+      access: 'Проверить инструкции и инструменты · нужен аккаунт платформы',
+      firstStep: 'Сравни короткую и подробную инструкции для ответа о B-17 на одинаковом входе. Перед запуском проверь доступность модели и условия оплаты API.'
+    }
+  ],
+  subagents: [
+    {
+      name: 'Codex',
+      url: 'https://learn.chatgpt.com/docs/agent-configuration/subagents',
+      access: 'Запустить субагентов · нужен доступ к Codex',
+      firstStep: 'В учебной папке попроси явно запустить двух субагентов. Один читает orders.txt, другой policy.txt. В отчёте попроси показать отдельные находки и короткую сводку с источниками.'
+    },
+    {
+      name: 'Claude Code',
+      url: 'https://code.claude.com/docs/en/sub-agents#quickstart-create-your-first-subagent',
+      access: 'Создать своего субагента · нужен Claude Code',
+      firstStep: 'Попроси Claude Code создать в .claude/agents/ помощника для сверки источников с инструментами чтения. Затем попроси явно запустить его на одном учебном файле и вернуть факт с цитатой.'
+    },
+    {
+      name: 'Google Agent Development Kit',
+      url: 'https://adk.dev/workflows/collaboration/',
+      access: 'Собрать команду в коде · для разработчиков',
+      firstStep: 'В примере collaborative workflow найди координатора и подчинённых агентов. Задай двум отдельным исполнителям поиск в каталоге и поиск по правилам, затем проверь, где координатор получает их результаты.'
+    }
+  ],
+  skills: [
+    {
+      name: 'skills.sh',
+      url: 'https://www.skills.sh/',
+      access: 'Найти скиллы · каталог открыт',
+      firstStep: 'Найди навык по задаче, например по работе с документами. Перейди в исходный репозиторий и прочитай SKILL.md. Найди описание применимости и проверь, какие дополнительные файлы и команды использует процедура.'
+    },
+    {
+      name: 'OpenAI Skills на GitHub',
+      url: 'https://github.com/openai/skills',
+      access: 'Посмотреть примеры · открытый репозиторий',
+      firstStep: 'Открой один навык из каталога. Сравни его SKILL.md с учебным order-check. Посмотри, какие правила вынесены в метаданные и какие остаются в основной инструкции.'
+    },
+    {
+      name: 'Skill Creator в Codex',
+      url: 'https://learn.chatgpt.com/docs/build-skills',
+      access: 'Создать свой скилл · нужен поддерживаемый клиент Codex',
+      firstStep: 'В Codex вызови $skill-creator и попроси создать в учебной папке скилл для проверки заказа. Запусти его на знакомом ID и на вопросе без номера заказа.'
+    }
+  ],
+  mcp: [
+    {
+      name: 'Official MCP Registry',
+      url: 'https://registry.modelcontextprotocol.io/',
+      access: 'Найти сервер · каталог открыт',
+      firstStep: 'Найди сервер для чтения документации. В карточке открой ссылку на издателя, выясни способ подключения и проверь, какие разрешения понадобятся.'
+    },
+    {
+      name: 'MCP Inspector',
+      url: 'https://modelcontextprotocol.io/docs/tools/inspector',
+      access: 'Проверить сервер вручную · нужен Node.js',
+      firstStep: 'Запусти Inspector по инструкции. В режиме stdio укажи команду python3 и параметры «путь к mcp-lab.py» и «--server». Сначала покажи список инструментов, затем вызови lookup_order для B-17.'
+    },
+    {
+      name: 'Официальный шаблон MCP-сервера',
+      url: 'https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server',
+      access: 'Написать сервер на SDK · для разработчиков',
+      firstStep: 'Выбери язык в руководстве и найди минимальное объявление инструмента. Используй тот же интерфейс, чтобы опубликовать чтение статуса из маленького учебного словаря.'
+    }
+  ],
+  plugins: [
+    {
+      name: 'Каталог плагинов ChatGPT',
+      url: 'https://chatgpt.com/plugins',
+      access: 'Найти плагин · установка зависит от аккаунта и рабочей области',
+      firstStep: 'В поиске введи GitHub или Google Drive. Открой карточку и посмотри, какие действия описаны. Если для опыта подключаешь сервис, начни с чтения одного учебного объекта.'
+    },
+    {
+      name: 'Plugin Creator',
+      url: 'https://developers.openai.com/plugins/build/plugins#package-with-plugin-creator',
+      access: 'Создать свой пакет · нужен поддерживаемый клиент ChatGPT или Codex',
+      firstStep: 'Запусти @plugin-creator и передай папку с order-check. Попроси собрать пакет из одного скилла и показать, где лежат манифест и локальная запись каталога для теста.'
+    },
+    {
+      name: 'Dify Marketplace',
+      url: 'https://marketplace.dify.ai/',
+      access: 'Найти плагин для Dify · каталог открыт',
+      firstStep: 'Выбери категорию Tools и открой карточку одного инструмента. Посмотри, какие поля нужно заполнить перед использованием. Устанавливай его в Dify, если делаешь чат-бота из урока об ассистентах.'
+    }
+  ]
+};
+
+function renderLessonServices(lesson) {
+  const services = lessonServices[lesson.id];
+  return `<section class="panel" aria-labelledby="heading-services">
+    <h3 id="heading-services" tabindex="-1">Где попробовать</h3>
+    <ul class="sources">${services.map(({name, url, access, firstStep}) => `
+      <li><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>
+        <small>${escapeHtml(access)}</small>
+        <p>${escapeHtml(firstStep)}</p></li>`).join('')}</ul>
+  </section>`;
+}
