@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практический курс про языковые модели, ассистентов, субагентов, скиллы, MCP и плагины.">
+  <title>ИИ на практике</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./lessons.js" defer></script>
+  <script src="./experiments.js" defer></script>
+  <script src="./deeper.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">✳</span>ИИ на практике</a>
+      <div class="top-actions">
+        <a href="#project">Итоговый проект</a>
+        <span id="top-progress" class="top-progress" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <details id="mobile-menu" open>
+        <summary>Содержание курса</summary>
+        <nav id="course-nav" aria-label="Уроки курса"></nav>
+        <div class="side-progress">
+          <span>Прогресс по тестам</span>
+          <progress id="progress-bar" max="6" value="0" aria-label="Пройденные тесты"></progress>
+          <small id="side-count"></small>
+        </div>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer>ИИ на практике · Самостоятельный курс</footer>
+</body>
+</html>
